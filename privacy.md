@@ -4,7 +4,7 @@
 <!-- TOC ignore:true -->
 # Privacy policy
 
-Last updated: December 21, 2026
+Last updated: December 22, 2026
 
 TradeClanker runs on your own computer. It doesn't have accounts, ads, analytics, telemetry, or crash reports. It doesn't send your trades, balances, bots, or keys to us, and it doesn't share them with anyone.
 
@@ -20,7 +20,7 @@ TradeClanker saves these things, and only on your own computer:
 
 - Your settings.
 
-- Your keys and secrets, such as each Kraken API key, a notification's secret, and your beta key. Each is in a file that only your own user account can read. A page shows only whether one is set, and never its value.
+- Your keys and secrets, such as each Kraken API key, a notification's secret, and the token for the update check. Each is in a file that only your own user account can read. A page shows only whether one is set, and never its value.
 
 - Logs, downloaded prices, and the backups of the ledger that are made before an upgrade.
 
@@ -37,8 +37,9 @@ The workbench is a web page that your own computer serves. It listens only on th
 | Prices           | Kraken and Coinbase, on their public market data addresses          | While a bot runs, and when a back-test or chart needs prices    | The pair and the dates. No key.
 | Live trading     | Kraken                                                              | Only for a bot you set to Live                                  | That bot's orders, signed with the Kraken key you gave it.
 | The venue check  | Kraken                                                              | Only if you set a balance-check key                             | A request for your balances, signed with that key.
-| The S&P 500 line | The St. Louis Fed's FRED site                                       | For the S&P 500 line on the Dashboard's chart                   | Nothing about you.
-| Updates          | `downloads.yottacore.com`                                           | Only with Auto-update on, or at Check now. It's off by default. | Your beta key and the program's version.
+| The S&P 500 line | The St. Louis Fed's FRED site                                       | For the S&P 500 line on an account or bot chart                 | Nothing about you.
+| Updates          | GitHub, for the list of releases and their files                    | Only with Auto-update on, or at Check now. It's off by default. | The GitHub token you set for it.
+| Container images | Docker Hub, for the official Postgres and Python images             | Only with Docker, when the service needs one that isn't there   | The image's name. Docker does the download.
 | The news check   | Public news feeds, such as Google News, Yahoo Finance, and CoinDesk | Only for a bot with the news check on                           | The coin's symbol and name, as a search.
 | A model          | The model you set, on your computer or at a provider you chose      | Only if you set one, for Evolve or the news check               | For Evolve, the bot's config, its script, and how its variants scored. For the news check, the headlines.
 | Notifications    | Telegram, Discord, your webhook, or your mail server                | Only if you set one up                                          | The messages, such as a fill, a halt, or an error.
@@ -49,7 +50,9 @@ An agent that you connect over MCP runs on your computer. What a tool returns go
 
 ## Downloads and beta keys
 
-A prerelease is downloaded from `downloads.yottacore.com` with a beta key. That service is ours, and it records these things:
+**Coming soon**: this service isn't open yet, and it doesn't record anything until it is. The rest of this section says how it will work.
+
+A prerelease is downloaded from `downloads.yottacore.com` with a beta key, and the update check goes there too, with that key in place of a GitHub token. That service is ours, and it records these things:
 
 - For each key, a hash of the key, the label that was typed when it was made, which may be your name, and the dates it was made and last used.
 

@@ -26,7 +26,7 @@ A trading program is given a key to your exchange account. So there's one more t
 ## General ideas
 
 - Check the file against its checksum to verify the download itself hasn't been tampered with:
-	- Each release has a `checksums.txt` file with a hash for every download, and the download page shows the same hashes. Compare the hash of a file to its line there.
+	- Each release has a `checksums.txt` file with a hash for every download. The download page is coming soon, and it will show the same hashes. Compare the hash of a file to its line there.
 		- Linux: `sha256sum --ignore-missing -c checksums.txt`
 		- macOS: `shasum -a 256 <file>`
 		- Windows, in PowerShell: `Get-FileHash .\<file> -Algorithm SHA256`
@@ -47,7 +47,7 @@ A trading program is given a key to your exchange account. So there's one more t
 - Watch it run.
 	- A virtual machine keeps a first run away from the rest of the system. There is zero "phone home" analytics, no system scanning, etc.
 	- The [privacy policy](privacy.md#when-tradeclanker-goes-online) lists every place the program connects to, and what turns each one on. Any other connection should be regarded with alarm.
-	- With no live bot, model, news check, or notification set up, and with Auto-update off, it connects only for prices.
+	- With no live bot, model, news check, or notification set up, and with Auto-update off, it connects only for prices and the S&P 500 line. With Docker, the first start also downloads the Postgres and Python images from Docker Hub.
 	- Linux: `strace -f -e trace=network,execve <program>` lists the connections it makes and the programs it starts. With Docker, the bots and the database run in containers, which that misses. `sudo tcpdump -n -i any port 443` lists every HTTPS connection that leaves the computer, containers included.
 	- macOS: `lsof -i -P` while it's running, or [Little Snitch](https://www.obdev.at/products/littlesnitch/), shows its connections.
 	- Windows: [Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon) and [TCPView](https://learn.microsoft.com/en-us/sysinternals/downloads/tcpview), free from Microsoft [Sysinternals](https://learn.microsoft.com/en-us/sysinternals/), show the files, programs, and network connections of a process.

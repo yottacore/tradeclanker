@@ -87,7 +87,9 @@ The "[Getting started](getting_started.md)" guide walks through everything from 
 
 ### Packages and installers
 
-Each release has packages for Linux, Windows, macOS, and FreeBSD, on x86_64 and arm64. They're on the [download page](https://downloads.yottacore.com/tradeclanker):
+**Coming soon**: a download page on yottacore.com. It isn't open yet, so there's nothing to download today.
+
+Each release has packages for Linux, Windows, macOS, and FreeBSD, on x86_64 and arm64:
 
 - Linux: `.deb` and `.rpm` packages, or a `.tar.gz` archive.
 
@@ -97,7 +99,7 @@ Each release has packages for Linux, Windows, macOS, and FreeBSD, on x86_64 and 
 
 - macOS: archives with universal binaries.
 
-A beta key is needed to download a prerelease. To ask for one, use the [contact form](https://www.yottacore.com/contact?product=tradeclanker) and say which OS it's for. One key is for one person. The source code isn't public.
+A beta key will be needed to download a prerelease. To ask for one, use the [contact form](https://www.yottacore.com/contact?product=tradeclanker) and say which OS it's for. One key is for one person. The source code isn't public.
 
 Every file on a release has its sha256 in `checksums.txt`, on the same release. `checksums.txt.sig` is an Ed25519 signature of that list, and Auto-update checks it against a key built into the program before it trusts any line of it.
 
@@ -105,13 +107,13 @@ The workbench binds to loopback and has no login, so treat it as a local tool.
 
 The `.deb`, `.rpm`, `.pkg`, and Windows installer also put 2 commands on PATH. `tradeclanker-service` starts the ledger database and your bots, each with its own Kraken key from a keys folder, and starts a bot again when it quits. `tradeclanker-wui` starts the workbench and opens its page, and starts the service too when it isn't running. `tradeclanker-service --and-wui` runs both as one, and Ctrl+C stops both. Each runs until it's stopped, and closing the page doesn't stop either. See "Running it all at once" in `getting_started.md`. Both need [PowerShell 7](https://github.com/PowerShell/PowerShell). On Linux with Docker the service brings up the ledger database from `compose.yaml`, and runs the bots in containers beside it. The archives contain only the programs, and they're all macOS gets.
 
-Auto-update on the Settings page updates a copy unpacked from an archive. A copy from a package or the installer is left to its package manager or installer, and the page says when a newer release is out.
+Auto-update on the Settings page updates a copy unpacked from an archive. A copy from a package or the installer is left to its package manager or installer, and the page says when a newer release is out. Updating with a beta key is coming soon, along with the download page.
 
 Every release so far is a pre-release. The version number is meant as a plain statement of how stable it is.
 
 ## Privacy policy
 
-TradeClanker doesn't collect, send, or share any information about you. The [privacy policy](privacy.md) says what it keeps on your computer, when and why it goes online, and what the download service records.
+TradeClanker doesn't collect, send, or share any information about you. The [privacy policy](privacy.md) says what it keeps on your computer, when and why it goes online, and what the download service will record once it opens.
 
 ## Code audit for privacy and security
 

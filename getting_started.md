@@ -12,7 +12,7 @@ The example uses the BTC/USDC pair on Kraken. The steps are the same for any pai
 
 ## Before you start
 
-Install a release from the [releases page](https://github.com/yottacore/tradeclanker/releases), as "Packages and installers" in [`README.md`](README.md) says, and start TradeClanker:
+Install a release, as "Packages and installers" in [`README.md`](README.md) says, and start TradeClanker:
 
 ~~~sh
 tradeclanker-wui
@@ -337,7 +337,7 @@ Change one thing at a time. If you change 3 things and the result moves, you won
 
 Live trading places real orders with real money. Treat this step with care. Nothing here happens by accident. A bot is on Paper until you switch it, and a live start asks first.
 
-Give the bot its own Kraken key first. On the Settings page, under Keys and secrets, each bot in `configs/` has a file of its own. Type the key and its secret there. The page shows only whether each is set, never the key. [Running it all at once](#running-it-all-at-once) says which key goes in which file.
+Give the bot its own Kraken key first. On the Settings page, under Keys and secrets, each bot in `configs/` has a file of its own. Type the key and its secret there. The page shows only whether each is set, never the key. Make every Kraken key without the permission to withdraw, since TradeClanker never needs it. [Running it all at once](#running-it-all-at-once) says which key goes in which file.
 
 Then set the switch at the top of the bot's page to Live, and pick Start. A dialog asks first. It names the bot, its pair and its funds, and says it will trade real money on Kraken. Start live in the dialog runs it. Stop is in the same place, and it ends the bot's orders at once and then the bot. A live bot stays live through a restart of the service, the workbench, or the computer, and never drops to paper by itself. Only its page sets it back to Paper. To try a live bot on paper, fork it, since a fork starts on Paper.
 
@@ -429,7 +429,7 @@ Any of these can be set together. Each gets its own tries, so one that's down do
 
 The service hands these secrets to each bot from its own key file, and to the workbench from `workbench.env`, as in [Running it all at once](#running-it-all-at-once). A paper bot gets them too.
 
-When a bot quits, `tradeclanker-service` starts it again after a wait, and gives up at the fifth quit in an hour. Then it posts `bot_left_down` to that bot's webhook, Telegram chat, Discord, and mail, with the secrets from the bot's key file.
+When a bot quits by itself, TradeClanker starts it again after a wait, and gives up at the fifth quit in an hour. Then it posts `bot_left_down` to that bot's webhook, Telegram chat, Discord, and mail, with the secrets from the bot's key file.
 
 When the workbench stays down after an update, TradeClanker posts `workbench_down` the same way, through its bots' notifications, since nobody may be on the page to see it. Each place gets it once, even when several bots name it.
 
@@ -486,7 +486,7 @@ Reading price history needs no key. Kraken's and Coinbase's trade history is pub
 
 The Settings page's Updates section keeps TradeClanker up to date from its GitHub releases. Auto-update is off until you turn it on.
 
-The repo is private, so the check needs a download-only GitHub token. A fine-grained token with read-only access to the repo's contents is enough. Set it under Keys and secrets, in `update.env`, and the page shows only that it's set. The token is read at each check, so a new one counts at once.
+The releases are in a private repo, so the check needs a download-only GitHub token. A fine-grained token with read-only access to that repo's contents is enough. Set it under Keys and secrets, in `update.env`, and the page shows only that it's set. The token is read at each check, so a new one counts at once. Updating with a beta key instead is coming soon.
 
 While Auto-update is on, the workbench checks at its start and every hour. Check now, under Newer releases, checks at once and shows what it found, but never downloads. A pre-release, such as a beta, counts only with Pre-release versions on, and a new major version only with Next major versions on.
 
